@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S - AI Assistant</title>
+    <script src="https://pyscript.net/latest/pyscript.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="iron-man-container"></div>
+        
+        <header>
+            <h1>J.A.R.V.I.S <span class="subtitle">AI Assistant</span></h1>
+            <div class="status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Ready</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="conversation-container" id="conversationContainer">
+                <!-- Welcome message -->
+                <div class="message assistant-message">
+                    Hello! I'm JARVIS, your AI assistant. How can I help you today?
+                </div>
+            </div>
+
+            <div class="voice-indicator" id="voiceIndicator">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="startBtn">
+                    <i class="fas fa-microphone"></i>
+                    Activate JARVIS
+                </button>
+                <button class="control-btn" id="stopBtn" disabled>
+                    <i class="fas fa-stop"></i>
+                    Deactivate
+                </button>
+            </div>
+
+            <div class="manual-input">
+                <input type="text" id="commandInput" placeholder="Enter command, Sir...">
+                <button id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </main>
+
+        <div class="features">
+            <h2>Command Protocols</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Weather Analysis</h3>
+                    <p>"What's the weather like?"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>News Feed</h3>
+                    <p>"Brief me on the news"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Interface</h3>
+                    <p>"Let's talk, JARVIS"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Web Access</h3>
+                    <p>"Open [website]"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Music Player</h3>
+                    <p>"Play [song]"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>"Send email"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-sticky-note"></i>
+                    <h3>Notes</h3>
+                    <p>"Write note [content]"</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>"Send WhatsApp message"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <py-script src="app.py"></py-script>
+</body>
+</html>

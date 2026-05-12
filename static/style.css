@@ -1,0 +1,306 @@
+:root {
+    --primary-color: #1a237e; /* Deep Navy Blue */
+    --secondary-color: #e91e63; /* Pink */
+    --background-color: #0a1929; /* Dark Navy */
+    --text-color: #ffffff;
+    --card-background: rgba(26, 35, 126, 0.2); /* Semi-transparent Navy */
+    --success-color: #4CAF50;
+    --error-color: #f44336;
+    --gradient-start: #1a237e;
+    --gradient-end: #e91e63;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+}
+
+.iron-man-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.2;
+    background-image: url('../images/ironman.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    background: rgba(26, 35, 126, 0.3);
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    transition: background-color 0.3s ease;
+}
+
+.status-indicator.listening {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.conversation-container {
+    background: rgba(26, 35, 126, 0.3);
+    border-radius: 15px;
+    padding: 1rem;
+    height: 400px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+}
+
+.message {
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    max-width: 80%;
+    backdrop-filter: blur(5px);
+}
+
+.user-message {
+    background: rgba(233, 30, 99, 0.3);
+    color: white;
+    margin-left: auto;
+    border: 1px solid rgba(233, 30, 99, 0.5);
+}
+
+.assistant-message {
+    background: rgba(26, 35, 126, 0.3);
+    margin-right: auto;
+    border: 1px solid rgba(26, 35, 126, 0.5);
+}
+
+.voice-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    height: 50px;
+    margin-bottom: 1rem;
+}
+
+.wave {
+    width: 4px;
+    height: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+    animation: wave 1s infinite ease-in-out;
+}
+
+.wave:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.wave:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave {
+    0%, 100% { height: 20px; }
+    50% { height: 40px; }
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.control-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    background-color: #d81557;
+}
+
+.control-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.manual-input {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+#commandInput {
+    flex: 1;
+    padding: 0.8rem;
+    border: 2px solid rgba(233, 30, 99, 0.3);
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+#commandInput:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+#commandInput::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#sendBtn {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#sendBtn:hover {
+    transform: scale(1.1);
+}
+
+.features {
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    background: rgba(26, 35, 126, 0.3);
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(233, 30, 99, 0.2);
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(233, 30, 99, 0.2);
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+}
+
+.feature-card i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+}
+
+.feature-card h3 {
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+} 
